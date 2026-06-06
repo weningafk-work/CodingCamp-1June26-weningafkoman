@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ───────────────── HEADER ───────────────── -->
+    <header class="header">
+      <div class="header__left">
+        <p id="dateDisplay" class="header__date"></p>
+        <h1 id="greetingText" class="header__greeting"></h1>
+      </div>
+      <div class="header__right">
+        <p id="clockDisplay" class="header__clock"></p>
+        <button id="themeToggle" class="btn btn--icon" aria-label="Toggle theme">🌙</button>
+      </div>
+    </header>
+
+    <!-- ───────────────── MAIN ───────────────── -->
+    <main class="dashboard">
+
+      <!-- NAME SETUP MODAL -->
+      <div id="nameModal" class="modal hidden">
+        <div class="modal__box">
+          <h2>Welcome! What's your name?</h2>
+          <input id="nameInput" class="input" type="text" placeholder="Enter your name…" maxlength="30" />
+          <button id="nameSaveBtn" class="btn btn--primary">Save</button>
+        </div>
+      </div>
+
+      <!-- ── FOCUS TIMER ── -->
+      <section class="card" id="timerSection">
+        <h2 class="card__title">🍅 Focus Timer</h2>
+        <div class="timer__display" id="timerDisplay">25:00</div>
+        <div class="timer__controls">
+          <button id="timerStart" class="btn btn--primary">Start</button>
+          <button id="timerStop"  class="btn btn--secondary">Stop</button>
+          <button id="timerReset" class="btn btn--secondary">Reset</button>
+        </div>
+        <div class="timer__settings">
+          <label for="timerMinutes" class="timer__label">Custom duration (min):</label>
+          <input id="timerMinutes" class="input input--small" type="number" min="1" max="120" value="25" />
+          <button id="timerApply" class="btn btn--ghost">Apply</button>
+        </div>
+      </section>
+
+      <!-- ── TO-DO LIST ── -->
+      <section class="card" id="todoSection">
+        <h2 class="card__title">✅ To-Do List</h2>
+        <div class="todo__input-row">
+          <input id="todoInput" class="input" type="text" placeholder="Add a new task…" maxlength="120" />
+          <button id="todoAddBtn" class="btn btn--primary">Add</button>
+        </div>
+        <div class="todo__controls">
+          <button id="sortAZ"   class="btn btn--ghost btn--small active-sort" data-sort="az">A → Z</button>
+          <button id="sortZA"   class="btn btn--ghost btn--small" data-sort="za">Z → A</button>
+          <button id="sortDone" class="btn btn--ghost btn--small" data-sort="done">Done last</button>
+        </div>
+        <ul id="todoList" class="todo__list"></ul>
+      </section>
+
+      <!-- ── QUICK LINKS ── -->
+      <section class="card" id="linksSection">
+        <h2 class="card__title">🔗 Quick Links</h2>
+        <div class="links__input-row">
+          <input id="linkName" class="input" type="text"  placeholder="Label"  maxlength="40" />
+          <input id="linkUrl"  class="input" type="url"   placeholder="https://…" />
+          <button id="linkAddBtn" class="btn btn--primary">Add</button>
+        </div>
+        <div id="linksList" class="links__list"></div>
+      </section>
+
+    </main>
+
+    <!-- EDIT TASK MODAL -->
+    <div id="editModal" class="modal hidden">
+      <div class="modal__box">
+        <h2>Edit Task</h2>
+        <input id="editInput" class="input" type="text" maxlength="120" />
+        <div class="modal__actions">
+          <button id="editSaveBtn"   class="btn btn--primary">Save</button>
+          <button id="editCancelBtn" class="btn btn--secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER QUOTES -->
+    <footer class="footer">
+      <p>"Beramal dengan Ilmu, Ilmumu Amalkan!"</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
